@@ -1,7 +1,7 @@
 """
 Raw (circuits data) to Bronze Ingestion Pipeline
 
-This job implements a Densmore-compliant ingestion flow for the Raw layer.
+This job implements a Densmore-compliant ingestion flow for the Bronze layer.
 It performs the following:
 
 1. Writes the raw circuits data from Source to the Bronze layer retaining its format.
@@ -22,7 +22,7 @@ def ingest_circuits_data():
     
     spark = create_spark_session()
       
-    """
+    
     # Read raw circuits data (in CSV format)
     raw_circuits_df: DataFrame = (
         spark.read
@@ -37,8 +37,8 @@ def ingest_circuits_data():
     raw_circuits_df.write.mode("append").csv(str(BRONZE_PATH / "circuits"))
     
     logging.info("Successfully ingested circuits data to Bronze layer.")
-    raw_circuits_df.show(5)  # Show sample records for verification
-    """
+    print(raw_circuits_df.show(5))  # Show sample records for verification
+    
 
 # ---------- ORCHESTRATION ---------
 
