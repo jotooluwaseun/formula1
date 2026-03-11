@@ -1,16 +1,34 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from pipeline.orchestration.jobs.ingestion_job import IngestionJob
-from pipeline.orchestration.utils.job_runner import JobRunner
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pipeline.orchestration.utils.job_runner import JobRunner
+from pipeline.src.paths import LOGS_PATH
+
+from pipeline.orchestration.jobs.ingestion_jobs.circuits_ingestion_job import CircuitsIngestionJob
+from pipeline.orchestration.jobs.ingestion_jobs.constructors_ingestion_job import ConstructorsIngestionJob
 
 def run_job(job):
     runner = JobRunner(job)
     runner.run()
     return job.name
 
-
 def main():
-    jobs = [IngestionJob()]
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler(str(LOGS_PATH / "pipeline.log")),
+            logging.StreamHandler()
+        ],
+        force=True
+    )
+
+    logging.info("Starting Formula1 Orchestrator")
+
+    jobs = [
+        # Ingestion Jobs
+        CircuitsIngestionJob(),
+        ConstructorsIngestionJob()
+    ]  # Add more jobs as needed
     
     # Run all jobs concurrently
     with ThreadPoolExecutor(max_workers=len(jobs)) as executor:

@@ -1,0 +1,24 @@
+2026-03-09 05:45:38,310 - root - INFO - Starting Formula1 Orchestrator
+2026-03-09 05:45:38,311 - root - INFO - Starting job: Circuits Ingestion (attempt 1)
+2026-03-09 05:45:38,312 - root - INFO - Starting job: Constructors Ingestion (attempt 1)
+2026-03-09 05:45:38,312 - root - INFO - Running Bronze Circuits Ingestion...
+2026-03-09 05:45:38,312 - root - INFO - Running Bronze Constructors Ingestion...
+2026-03-09 05:45:38,313 - root - INFO - Starting circuits data ingestion from Raw to Bronze.
+2026-03-09 05:45:38,313 - root - INFO - Starting constructors data ingestion from Raw to Bronze.
+2026-03-09 05:45:50,352 - root - INFO - Spark session started for circuits ingestion job.
+2026-03-09 05:45:51,656 - root - INFO - Spark session started for constructors ingestion job.
+2026-03-09 05:46:03,768 - root - INFO - Read 78 records from circuits raw data.
+2026-03-09 05:46:03,772 - root - INFO - Read 211 records from constructors raw data.
+2026-03-09 05:46:32,919 - root - INFO - Successfully ingested circuits data to Bronze layer at path: /home/seunj/formula1/pipeline/data/bronze/circuits/ingest_date=2026-03-09_05-46-03
+2026-03-09 05:46:32,919 - root - INFO - Successfully ingested constructors data to Bronze layer /home/seunj/formula1/pipeline/data/bronze/constructors/ingest_date=2026-03-09_05-46-03
+2026-03-09 05:46:33,155 - root - INFO - Spark session closed for constructors ingestion job.
+2026-03-09 05:46:33,155 - root - INFO - Bronze Constructors Ingestion complete.
+2026-03-09 05:46:33,155 - root - INFO - Job succeeded: Constructors Ingestion
+2026-03-09 05:46:33,157 - root - INFO - Constructors Ingestion completed successfully
+2026-03-09 05:46:33,223 - root - INFO - Spark session closed for circuits ingestion job
+2026-03-09 05:46:33,224 - root - INFO - Bronze Circuits Ingestion complete.
+2026-03-09 05:46:33,230 - root - INFO - Job succeeded: Circuits Ingestion
+2026-03-09 05:46:33,234 - root - INFO - Circuits Ingestion completed successfully
+2026-03-09 05:46:33,234 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-03-09 05:46:33,235 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-03-09 05:46:33,241 - py4j.clientserver - INFO - Closing down clientserver connection
